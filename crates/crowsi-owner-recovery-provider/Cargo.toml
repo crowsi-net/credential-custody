@@ -16,10 +16,10 @@ crowsi-credential-authority-contracts = { version = "=0.10.0", path = "../crowsi
 ed25519-dalek = "=3.0.0"
 getrandom = "=0.4.3"
 hex = "=0.4.3"
-ihat-identity-assertion-contracts = { version = "=0.10.0" }
+ihat-identity-assertion-contracts = { version = "=0.10.1" }
 pbkdf2 = "=0.13.0"
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.151"
+serde_json = "=1.0.154"
 sha2 = "=0.11.1"
 unicode-normalization = "=0.1.26"
 zeroize = { version = "=1.9.1", features = ["derive"] }
