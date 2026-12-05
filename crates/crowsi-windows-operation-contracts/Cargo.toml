@@ -17,9 +17,9 @@ repository = "https://github.com/crowsi-net/credential-custody"
 [dependencies]
 crowsi-credential-authority-contracts = { version = "=0.10.0", path = "../crowsi-credential-authority-contracts" }
 hex = "=0.4.3"
-ihat-identity-assertion-contracts = { version = "=0.10.0" }
+ihat-identity-assertion-contracts = { version = "=0.10.1" }
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.151"
+serde_json = "=1.0.154"
 sha2 = "=0.11.1"
 
 [lints.rust]
