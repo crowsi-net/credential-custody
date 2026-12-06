@@ -26,7 +26,7 @@ test-support = []
 [dependencies]
 hex = "0.4.3"
 crowsi-credential-broker = { version = "=0.1.2", path = "../crowsi-credential-broker" }
-crowsi-local-control-bridge = { version = "=0.1.0" }
+crowsi-local-control-bridge = { version = "=0.1.2" }
 nix = { version = "0.31.3", features = ["poll"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"

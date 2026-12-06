@@ -14,7 +14,7 @@ repository = "https://github.com/crowsi-net/credential-custody"
 
 [dependencies]
 crowsi-credential-broker = { version = "=0.1.2", path = "../crowsi-credential-broker" }
-crowsi-local-control-bridge = { version = "=0.1.0" }
+crowsi-local-control-bridge = { version = "=0.1.2" }
 nix = { version = "0.31.3", features = ["fs", "signal", "socket", "user"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"
@@ -24,7 +24,7 @@ zeroize = "1.9.1"
 [dev-dependencies]
 ed25519-dalek = "3.0.0"
 hex = "0.4.3"
-ihat-identity-assertion-contracts = { version = "=0.10.0" }
+ihat-identity-assertion-contracts = { version = "=0.10.1" }
 tempfile = "3.27.0"
 
 [lints.rust]
