@@ -157,3 +157,76 @@ lifecycle, identity isolation, event routing, evidence collector and failure pat
 update `docs/local-acceptance.md` and the workflow/source map to match the eventual
 implementation. This proposal makes no claim that a pool is registered or that
 namespace, keyring or full product acceptance has been executed.
+
+## Proposed staged acceptance (not effective until separately approved)
+
+This proposal separates development checks from platform and deployed-module
+acceptance. It changes no current gate, receipt schema, release configuration or
+publication permission. The existing full receipt remains required until a
+separately reviewed transition is implemented and validated.
+
+Phase A runs before distribution in Codex Cloud against a reviewed full commit
+SHA and clean tracked source. Record the canonical source digest, lockfile and
+resolved toolchain versions, exact commands, results and explicit pending targets.
+Only checks actually passed may be marked passed. Prerequisite failures, missing
+coverage and unexecuted tests remain pending or failed; they are not exclusions
+that make the existing full Linux receipt valid. Do not relabel a reduced run as
+`crowsi-local-acceptance-v1` or add exceptions to that schema.
+
+Phase A completion admits only creation of a candidate artifact, not production
+publication, deployment or formal acceptance. Its initial Cloud scope must be an
+explicit reviewed target list with meaningful assertions and complete results,
+not the name "portable" or a blanket skip of failing packages. All other existing
+checks remain mandatory in a declared later phase. Dependency audit and provenance
+checks remain distinct from runtime functional acceptance.
+
+Phase B deploys the candidate only into an isolated validation environment using
+synthetic data and dummy identities. It is not deployment to production. Bind each
+platform artifact to the same reviewed source SHA and source digest, and bind the
+actual installed bytes to its cryptographic hash. Linux and Windows binaries have
+separate hashes; a Linux result cannot qualify a Windows artifact. Promote the
+same tested bytes per platform without rebuild. Any source, dependency, build or
+artifact change requires renewed applicable evidence.
+
+Keep Linux actual Secret Service and Windows native DPAPI acceptance separate.
+The Linux environment must meet the existing OS ownership, namespace and provider
+conditions. The Windows environment must provide an actual supported Windows PE
+and interactive test user profile. Neither a mock nor Linux contract tests prove
+native DPAPI. Test users contain no real account credentials or production data.
+
+Deployed-module E2E exercises documented ordinary installation, startup, dummy
+credential lifecycle, authorized ordinary use, restart persistence, lock/unlock
+and cleanup only where the actual module exposes those flows. Use bounded child
+processes and synthetic fixtures. Do not introduce attack reproduction, exploit
+inputs, real credentials or live external accounts. Predeclare observable outcomes
+and verify resulting state through actual installed modules rather than fake
+transports or a test-only trust bypass. A registry crate without a real consumer
+composition does not by itself define a deployable E2E product.
+
+Existing source-level namespace, cryptographic and refusal regressions keep their
+assertions and zero ignored/filtered criteria. They are not equivalent to ordinary
+post-deployment E2E. Where Cloud cannot execute them, retain them on a suitable
+isolated validation host against the exact candidate source/build, in addition to
+installed-module E2E. This proposal adds no new attack reproduction, exploit-input
+or malicious-input test. If existing required coverage cannot be run within the
+approved scope, acceptance stays blocked; do not replace it with a normal-flow
+test and claim equivalence.
+
+Completion requires: Phase A's declared scope passed; every deferred existing
+check passed on its appropriate platform; deployed-module assertions passed for
+the actual candidate bytes; source and artifact identities matched; and authorized
+review of real results. Missing, failed, stale or ambiguous evidence blocks
+production promotion and the label "formally accepted". Normal-flow E2E cannot
+prove all attack resistance, full kernel sandboxing, real-provider compatibility,
+revocation at an uncontacted external service or all multi-device journeys.
+Those claims need separately scoped evidence, not an inferred pass.
+
+A future transition must first implement a credential-isolated candidate-only
+build/validation route and a fail-closed production promotion gate. Validate that
+missing, failed, stale, cross-SHA and wrong-artifact evidence blocks promotion
+using harmless metadata fixtures. Only after review of that protection may an
+explicit phase-specific pre-distribution gate replace the current full-receipt
+requirement. Keep the full set of required tests assigned to a phase/platform.
+Do not reuse the existing registry publication job as the candidate-deployment
+route or bypass its successful-main-CI condition. Existing branch, review and
+release protections stay effective until their reviewed replacements are ready.
